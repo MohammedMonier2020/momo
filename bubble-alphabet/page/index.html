@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Bubble alphabet</title>
+<meta name="claude:search" content="Interactive 3D showcase of a pastel bubble alphabet for children's magnetic letters. Type a word to see it in glossy balloon-like letters, drag to turn them over and see the flat backs. Renders, magnet construction, colour palette and measured sizes follow. Also: 3D letters, fridge magnets, toy design.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3b2a4a;--pink:#f7a8be;--lem:#fdf2bf;--lav:#e4daf8;--hot:#c2185b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Fredoka,ui-rounded,"Arial Rounded MT Bold",sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,5vw,64px) max(16px,calc((100vw - 1200px)/2))}
+h1,h2{font-weight:600;line-height:1.08;margin:0 0 12px}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}
+p{max-width:62ch;margin:0 0 14px}img{display:block;width:100%;height:auto;border-radius:22px}
+header{padding-top:24px;padding-bottom:28px;background:var(--ink);color:#fff}
+#stage{height:clamp(220px,40vw,540px);margin:6px 0 12px;touch-action:pan-y;cursor:grab;position:relative}#stage:active{cursor:grabbing}#stage canvas{display:block}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{font:500 22px Fredoka,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:#fff;border:0;border-radius:99px;padding:10px 22px;height:52px;flex:1 1 180px;max-width:300px}
+button{font:500 17px Fredoka,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:99px;height:52px;padding:0 22px;cursor:pointer}button.on{background:#f7a8be}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin-top:26px}.nums b{display:block;font-size:34px;font-weight:600;line-height:1.1}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px}.pal div{border-radius:26px;padding:70px 18px 16px;line-height:1.3}.pal b{display:block;font-weight:600}
+ul{padding-left:1.2em;margin:0;max-width:66ch}li{margin-bottom:8px}
+</style></head><body>
+<header><h1>Bubble alphabet</h1><p>Type a word, then drag to turn the letters over and see their flat backs.</p>
+<div id="stage"><div id="msg">Loading the letters…</div></div>
+<div class="bar"><input type="text" id="word" maxlength="8" value="BUBBLE" aria-label="Word to show in bubble letters" autocomplete="off" spellcheck="false">
+<button id="flip">Show the back</button><button id="az">Next letters</button></div></header>
+<section style="background:#fff"><h2>All 26 letters, one family</h2><p>Every letter is drawn from scratch as a set of swelling strokes that melt together like joined bubbles. No existing font is used. Vowels share one pink so children can pick them out.</p><img src="grid.jpg" alt="All 26 uppercase bubble letters in six pastel colours"></section>
+<section style="background:var(--lav)"><div class="two"><div><h2>Flat back, magnets sealed inside</h2><p>Each letter is a hollow shell with a back plate that sits flush in a recess. Magnets drop into cups on the plate, and posts inside the shell hold them down once the plate is welded shut.</p><p>A child is meant to touch only smooth plastic: 1.2 mm of it covers every magnet.</p></div><img src="inside.jpg" alt="Letter B finished, its hollow shell seen from behind, and its back plate with five magnets"></div>
+<img src="back.jpg" alt="Flat backs of letters B and K" style="margin-top:28px">
+<div class="nums"><div><b>69–75 mm</b>letter height</div><div><b>14–16 mm</b>depth</div><div><b>16–27 g</b>estimated weight with magnets, in ABS</div><div><b>3–5</b>magnets per letter, 8 × 3 mm ferrite</div><div><b>2.3×</b>lowest estimated grip against sliding</div></div></section>
+<section style="background:var(--lem)"><h2>Six soft pastels</h2><p>Starting points for matching physical plastic or paint chips, since screens and mouldings never look identical.</p><div class="pal" id="pal"></div></section>
+<section style="background:#fff"><h2>Two finishes, same mould shape</h2><p>Gloss pastel on the left, an iridescent soap-film pearl on the right.</p><img src="finish.jpg" alt="Letters O and K in gloss pastel and in iridescent pearl"></section>
+<section style="background:var(--pink)"><h2>Before it goes on sale</h2><ul><li>No letter fits inside the 31.7 mm small-parts cylinder, checked on the 3D models in 4,000 directions.</li><li>Grip and weight are calculated, and nothing has been moulded or tested yet.</li><li>Toys with magnets for under-3s need testing by an accredited lab (EN 71 in Europe, ASTM F963 and CPSC rules in the US), including drop, torque, tension and magnet tests on real mouldings.</li></ul></section>
+<script src="letters.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const P=[['Bubblegum','#F7A8BE','vowels'],['Peach fizz','#FFC79E','G M S Y'],['Lemon foam','#FBE58F','C J P V'],['Mint pop','#A9E3C2','D K Q W'],['Sky bubble','#A5D3F5','B H N T Z'],['Lavender','#C9B6F0','F L R X']];
+document.getElementById('pal').innerHTML=P.map(p=>`<div style="background:${p[1]}"><b>${p[0]}</b>${p[1]}<br>${p[2]}</div>`).join('');
+const $=i=>document.getElementById(i),stage=$('stage'),msg=$('msg'),inp=$('word');
+try{
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;stage.appendChild(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(16,1,10,9000),root=new THREE.Group();sc.add(root);
+ const env=new THREE.Scene();env.background=new THREE.Color(.62,.64,.68);
+ const box=(x,y,z,w,h,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
+ box(-6,7,7,4,4,9);box(8,2,6,2,6,4);box(0,-8,4,10,2,1.6);box(-6,7,-7,4,4,6);
+ const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(env,.01).texture;
+ const sun=new THREE.DirectionalLight(0xffffff,.5);sun.position.set(-3,5,6);sc.add(sun);
+ const dec=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer),geo={};
+ const mesh=c=>{const d=LETTERS[c];if(!geo[c]){const g=new THREE.BufferGeometry(),q=dec(d.v,Int16Array),p=new Float32Array(q.length);for(let i=0;i<q.length;i++)p[i]=q[i]/100;
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(dec(d.n,Int8Array),x=>x/127),3));g.setIndex(new THREE.BufferAttribute(dec(d.f,Uint16Array),1));g.translate(0,0,-6);
+  geo[c]={g,m:new THREE.MeshPhysicalMaterial({color:new THREE.Color(d.c).convertSRGBToLinear(),roughness:.38,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.85})}}
+  return new THREE.Mesh(geo[c].g,geo[c].m)};
+ let W=100,ry=-.24,rx=.22,ty=ry,tx=rx,back=false,need=true;
+ const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;r.setSize(w,h);cam.aspect=w/h;const t=Math.tan(cam.fov*Math.PI/360);cam.position.z=Math.max(62/t,(W/2*1.14+22)/t/cam.aspect)+20;cam.updateProjectionMatrix();need=true};
+ const show=()=>{const s=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,8)||'A';root.clear();let x=0;const o=[...s].map((c,i)=>{const m=mesh(c),w=LETTERS[c].w;m.position.x=x+w/2;m.position.y=i%2?-3:3;m.rotation.z=(i%2?-1:1)*.05;x+=w+6;root.add(m);return m});W=x-6;o.forEach(m=>m.position.x-=W/2);fit()};
+ inp.addEventListener('input',show);
+ $('flip').onclick=e=>{back=!back;ty=back?Math.PI-.24:-.24;tx=.2;e.target.textContent=back?'Show the front':'Show the back';e.target.classList.toggle('on',back);need=true};
+ let k=0;$('az').onclick=()=>{const g=['ABCDE','FGHIJ','KLMNO','PQRST','UVWXYZ'];inp.value=g[k++%5];show()};
+ let d=null;stage.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)});
+ stage.addEventListener('pointermove',e=>{if(!d)return;ty+=(e.clientX-d[0])*.009;tx=Math.max(-1,Math.min(1,tx+(e.clientY-d[1])*.006));d=[e.clientX,e.clientY];need=true});
+ for(const n of['pointerup','pointercancel'])stage.addEventListener(n,()=>d=null);
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const tick=()=>{requestAnimationFrame(tick);if(!need)return;const a=still?1:.14;ry+=(ty-ry)*a;rx+=(tx-rx)*a;root.rotation.set(rx,ry,0);r.render(sc,cam);if(Math.abs(ty-ry)+Math.abs(tx-rx)<.0005)need=false};
+ const ro=new ResizeObserver(fit);ro.observe(stage);show();msg.remove();tick();
+}catch(e){msg.textContent='The 3D view needs WebGL, which this browser has turned off. The pictures below show every letter.'}
+}</script></body></html>
