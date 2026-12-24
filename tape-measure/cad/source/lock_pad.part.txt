@@ -1,0 +1,18 @@
+partdown 2
+part "Lock pad" {
+  use s = part("sizes.part")
+  // One outline drives the wall, the cavity and the rubber, so they stay parallel
+  let lean_t = atan2(8 - s.r, s.front_x) + acos(s.r / sqrt(s.front_x * s.front_x + (s.r - 8) * (s.r - 8)))
+  let tan_x = s.r * cos(lean_t)
+  let tan_z = s.r + s.r * sin(lean_t)
+  let outline = formula(g, is: offset(circle(r: s.r, center: [0, s.r]) + polygon([[-s.r, 0], [s.front_x, 0], [s.front_x, 8], [tan_x, tan_z], [-s.r, s.r]], corner: [5, 2, 3, 0, 0]), -g))
+  let arcband = formula(r, a, b, t, is: stroke([r * cos(a), s.r + r * sin(a)], arc([r * cos(b), s.r + r * sin(b)], center: [0, s.r], way: ccw), width: t))
+  material "TPU, 85 Shore A" (density: 0.0012 g/mm3, modulus: 20 MPa, yield: 8 MPa)
+  color "#c9ccd1"
+  made by injection_mold as "Overmould"
+  or made by print, material "TPU"
+  // Soft foot that grips the blade
+  sketch pad_plan on xz { band = arcband(32, -51.1 deg, -48 deg, 1.4) }
+  pad = extrude(pad_plan, 10, both: true)
+  frame pivot = place(origin: [0, 0, s.r], z: [0, 1, 0], x: [1, 0, 0])
+}

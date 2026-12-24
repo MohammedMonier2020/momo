@@ -1,0 +1,11 @@
+partdown 2
+part "Wrist strap" {
+  material "Polyester webbing" (density: 0.0009 g/mm3)
+  color "#33363b"
+  bought
+  designation "Polyester webbing loop, 8 x 1 mm, 160 mm"
+  // Loops round the bar and trails behind the case
+  sketch loop_plan on xz { loop = slot(from: [-29.7, 3.4], to: [-92, 3.4], width: 5.4) - slot(from: [-29.7, 3.4], to: [-92, 3.4], width: 3.4) }
+  loop = extrude(loop_plan, 8, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

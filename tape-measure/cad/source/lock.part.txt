@@ -1,0 +1,35 @@
+partdown 2
+part "Lock slider" {
+  use s = part("sizes.part")
+  // One outline drives the wall, the cavity and the rubber, so they stay parallel
+  let lean_t = atan2(8 - s.r, s.front_x) + acos(s.r / sqrt(s.front_x * s.front_x + (s.r - 8) * (s.r - 8)))
+  let tan_x = s.r * cos(lean_t)
+  let tan_z = s.r + s.r * sin(lean_t)
+  let outline = formula(g, is: offset(circle(r: s.r, center: [0, s.r]) + polygon([[-s.r, 0], [s.front_x, 0], [s.front_x, 8], [tan_x, tan_z], [-s.r, s.r]], corner: [5, 2, 3, 0, 0]), -g))
+  let arcband = formula(r, a, b, t, is: stroke([r * cos(a), s.r + r * sin(a)], arc([r * cos(b), s.r + r * sin(b)], center: [0, s.r], way: ccw), width: t))
+  material "PA66" (density: 0.00114 g/mm3, modulus: 1600 MPa, yield: 50 MPa)
+  color "#2b2d31"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  // Wide curved strip that rides on the rails, shown unlocked
+  sketch strip_plan on xz { band = arcband(32, -10 deg, 104 deg, 1.4) }
+  strip = extrude(strip_plan, 2 * 13.2, both: true)
+  // Narrow leg that reaches down into the hollow of the blade
+  sketch leg_plan on xz { band = arcband(32, -48 deg, -9 deg, 1.4) }
+  leg = extrude(leg_plan, 10, both: true)
+  // Thumb button through the window
+  sketch button_plan on xz { band = arcband(35.4, 58 deg, 79 deg, 6.6) }
+  button = extrude(button_plan, 15, both: true)
+  button_edge = fillet(edges(button.start, button.sides, near: [38.7 * cos(68.5 deg), -7.5, s.r + 38.7 * sin(68.5 deg)]) + edges(button.end, button.sides, near: [38.7 * cos(68.5 deg), 7.5, s.r + 38.7 * sin(68.5 deg)]), 1)
+  // Thumb scoop, and pockets from both sides that keep the button walls even
+  sketch dish_plan on xz { scoop = circle(r: 9, center: [46.2 * cos(68.5 deg), s.r + 46.2 * sin(68.5 deg)]) }
+  dish = cut(dish_plan)
+  sketch pocket_plan on xz(8) { hollow = arcband(34.2, 60.6 deg, 76.4 deg, 2.6) }
+  pocket_front = cut(pocket_plan, depth: 7)
+  sketch pocket_back_plan on place(origin: [0, 8, 0], z: [0, 1, 0], x: [-1, 0, 0]) { hollow = mirror(arcband(34.2, 60.6 deg, 76.4 deg, 2.6), across: y) }
+  pocket_back = cut(pocket_back_plan, depth: 7)
+  // Ridge that clicks into the rails
+  sketch nib_plan on xz { nib = circle(r: 0.5, center: [0, s.r + 31.5]) }
+  nib = extrude(nib_plan, 2 * 13.2, both: true)
+  frame pivot = place(origin: [0, 0, s.r], z: [0, 1, 0], x: [1, 0, 0])
+}

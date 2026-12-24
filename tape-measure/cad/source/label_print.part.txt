@@ -1,0 +1,17 @@
+partdown 2
+part "Label print" {
+  use s = part("sizes.part")
+  material "Ink, white" (density: 0.0012 g/mm3)
+  color "#ffffff"
+  mass 0.02 g
+  made by coat as "Screen print"
+  let face_y = s.half_in + s.wall + s.side_t
+  // Printed text, blank where your own brand goes
+  sketch size_plan on xz(face_y - 0.1) { size = text("5 m", height: 9, font: bold, at: [0, s.r - 6], align: center) }
+  size_text = extrude(size_plan, 0.05)
+  sketch width_plan on xz(face_y - 0.1) { size = text("25 mm", height: 3.6, font: sans, at: [0, s.r - 12.5], align: center) }
+  width_text = extrude(width_plan, 0.05)
+  sketch ring_plan on xz(face_y - 0.1) { ring = circle(d: 38, center: [0, s.r]) - circle(d: 35.6, center: [0, s.r]) }
+  ring_print = extrude(ring_plan, 0.05)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

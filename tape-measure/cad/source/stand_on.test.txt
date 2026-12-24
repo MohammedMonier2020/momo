@@ -1,0 +1,48 @@
+{
+ "title": "Kneeling on it",
+ "format": "3.154",
+ "target": 1.5,
+ "body": "case_front",
+ "inputs": [
+  "case_front.xsize"
+ ],
+ "partMaterial": "PC/ABS",
+ "madeFor": {
+  "loads": "source=d14vidw92166136261;axis=z;parts=0tii4,1,1 11w5g,1,1 1q2hs,1,0 49k5b,1,1 8et7u,1,1 8yksw,1,0 akg7d,1,0 cq9nc,1,1 czyni,3,3 fwdng,1,1 gp3ep,1,1 hy13q,3,0 m1nj0,1,1 p1bpw,1,1 p1txc,1,1 sm754,1,1 uhtik,1,1 ukllf,1,1 wfnms,1,1 z1rmq,1,0;0tii4:contact=-35,37,-19,19 -16.7,1.4,-16.6,-16.6 1.5,71.5,17.5,55.5;11w5g:contact=-35,37,-35,37 -16.7,1.4,0,1.4 1.5,71.5,1.5,71.5;49k5b:contact=-35,37,-24.4,23.2 -16.7,1.4,-11,1.4 1.5,71.5,13.3,59.7;8et7u:contact=-35,37,-35,-7.5 -16.7,1.4,-16.7,1.4 1.5,71.5,42.6,71.5;cq9nc:contact=-35,37,-6.6,6.6 -16.7,1.4,-14.3,1.4 1.5,71.5,29.9,43.1;czyni:contact=-35,37,-32.8,-2.8,28.8,-27.2,2.8,34.4 -16.7,1.4,-7.5,-7.5,1.4,1.4,1.4,1.4 1.5,71.5,9.2,14.2,33.7,14.8,19.8,39.3;fwdng:contact=-35,37,-35,37 -16.7,1.4,-16.7,0 1.5,71.5,1.5,71.5;gp3ep:contact=-35,37,-7.9,32.7 -16.7,1.4,-13.2,1.4 1.5,71.5,12.2,71.5;m1nj0:contact=-35,37,-29.9,37 -16.7,1.4,-12.5,1.4 1.5,71.5,6.6,66.4;p1bpw:contact=-35,37,-35,-27 -16.7,1.4,-4,1.4 1.5,71.5,1.5,6.1;p1txc:contact=-35,37,-20,20 -16.7,1.4,-16.6,-16.3 1.5,71.5,16.5,56.5;sm754:contact=-35,37,-35,37 -16.7,1.4,0,1.4 1.5,71.5,1.5,71.5;uhtik:contact=-35,37,-23.9,23.9 -16.7,1.4,-12.7,-11.5 1.5,71.5,12.6,60.4;ukllf:contact=-35,37,19.7,21.9 -16.7,1.4,-5,1.4 1.5,71.5,11.1,13.2;wfnms:contact=-35,37,-25,25 -16.7,1.4,-12.7,1.4 1.5,71.5,11.5,61.5;11w5g:material=PC/ABS;fwdng:material=SEBS TPE, 65 Shore A;sm754:material=SEBS TPE, 65 Shore A;m1nj0:material=C75S +QT strip;cq9nc:material=PA66-GF30;case_front.xsize=72;#=m7eglm",
+  "touches": "0=1;0:11w5g=1;0:fwdng=1;0:sm754=1;0:m1nj0=0.43;1=1;1:fwdng=1;1:cq9nc=1;2=1;2:fwdng=1;2:p1txc=1;2:0tii4=1",
+  "strength": "formed=injection_mold;settings=1o5yncp;layers=;figures=1914662264;yield=45",
+  "answer": "source=d14vidw92166136261;axis=z;solid=1243857928;strength=808658366;up=[0,0,1];asked=4102336646;seconds=18"
+ },
+ "partBox": [
+  [-35,-16.7,1.5],
+  [37,1.4,71.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,1,0],
+ "clamps": [
+  {
+   "name": "Other half",
+   "faces": [
+    "strap_box flat [0,1,0] from [-35,0,6.3] to [6.08,0,71.5] 0t7z-ef54-5-ylah-3a6w-@rkz7",
+    "strap_box flat [0,1,0] from [-26.7,0,1.5] to [37,0,6.3] 0t7z-cmif-25-zzlo-81fl-@rkz7",
+    "strap_box flat [0,1,0] from [27.43,0,13.6] to [36.62,0,57.07] 0t7z-z7ck-20-pjlu-81fl-@rkz7"
+   ]
+  },
+  {
+   "name": "Arbor across the case",
+   "faces": [
+    "arbor_key flat [0,1,0] from [-5.9,-14.4,30.6] to [5.9,-14.4,42.4] 0t7z-lpm3-92-@94f5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knee",
+   "faces": [
+    "label_recess flat [0,-1,0] from [-20.2,-16.3,16.3] to [20.2,-16.3,56.7] 0t7z-lpm3-78-@ev9l"
+   ],
+   "newtons": [0,400,0]
+  }
+ ]
+}

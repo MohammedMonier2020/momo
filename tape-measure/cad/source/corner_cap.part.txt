@@ -1,0 +1,40 @@
+partdown 2
+part "Corner cap" {
+  use s = part("sizes.part")
+  // One outline drives the wall, the cavity and the rubber, so they stay parallel
+  let lean_t = atan2(8 - s.r, s.front_x) + acos(s.r / sqrt(s.front_x * s.front_x + (s.r - 8) * (s.r - 8)))
+  let tan_x = s.r * cos(lean_t)
+  let tan_z = s.r + s.r * sin(lean_t)
+  let outline = formula(g, is: offset(circle(r: s.r, center: [0, s.r]) + polygon([[-s.r, 0], [s.front_x, 0], [s.front_x, 8], [tan_x, tan_z], [-s.r, s.r]], corner: [5, 2, 3, 0, 0]), -g))
+  let arcband = formula(r, a, b, t, is: stroke([r * cos(a), s.r + r * sin(a)], arc([r * cos(b), s.r + r * sin(b)], center: [0, s.r], way: ccw), width: t))
+  material "ABS" (density: 0.00105 g/mm3, modulus: 2200 MPa, yield: 40 MPa)
+  color "#f08a1c"
+  made by injection_mold
+  or made by print, material "ABS"
+  let face_y = s.half_in + s.wall + s.side_t
+  // Same outside as the rubber
+  sketch front_side_plan on xz(0) { outline = outline(0) }
+  front_side = extrude(front_side_plan, face_y, draft: s.lean)
+  // The other side
+  sketch back_side_plan on xz(-(0)) { outline = outline(0) }
+  back_side = extrude(back_side_plan, face_y, down: true, draft: s.lean)
+  // Rounded like the rubber
+  rims = fillet(edges(front_side.end, front_side.sides) + edges(back_side.end, back_side.sides), 3)
+  // Only the upper back corner is kept
+  sketch keep_plan on xz { band = arcband(32.6, 105.3 deg, 167.7 deg, 8.2) }
+  keep_corner = cut(keep_plan, outside: true)
+  // Hollow, so it clips over both halves
+  sketch front_room_plan on place(origin: [0, -(0), 0], z: [0, 1, 0], x: [-1, 0, 0]) { outline = mirror(outline(s.grip_t), across: y) }
+  front_room = cut(front_room_plan, depth: s.half_in + s.wall, draft: s.lean)
+  // The other half
+  sketch back_room_plan on xz(-(0)) { outline = outline(s.grip_t) }
+  back_room = cut(back_room_plan, depth: s.half_in + s.wall, draft: s.lean)
+  room_edges = fillet(edges(front_room.floor, front_room.walls) + edges(back_room.floor, back_room.walls), 2.5)
+  // Snaps into the case side
+  sketch front_nib_plan on xz(s.half_in + s.wall + 0.2) { outline = circle(d: 3, center: [32 * cos(136 deg), s.r + 32 * sin(136 deg)]) }
+  front_nib = extrude(front_nib_plan, 0.8, down: true, draft: 20 deg)
+  // Snaps into the other side
+  sketch back_nib_plan on xz(-(s.half_in + s.wall + 0.2)) { outline = circle(d: 3, center: [32 * cos(136 deg), s.r + 32 * sin(136 deg)]) }
+  back_nib = extrude(back_nib_plan, 0.8, draft: 20 deg)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

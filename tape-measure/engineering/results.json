@@ -1,0 +1,172 @@
+{
+ "blade": {
+  "t": 0.14,
+  "Ro": 29.917,
+  "turns": 29.851,
+  "U": 1.012,
+  "sigma": 615.751,
+  "chord": 22.205,
+  "depth": 4.914,
+  "mass": 0.107,
+  "buckling_moment_Nmm": 391,
+  "standout_m": 1.77
+ },
+ "coil_fit": [
+  {
+   "pack": 0.75,
+   "outer_radius": 30.51,
+   "gap_to_rail": -0.16
+  },
+  {
+   "pack": 0.8,
+   "outer_radius": 30.2,
+   "gap_to_rail": 0.15
+  },
+  {
+   "pack": 0.85,
+   "outer_radius": 29.92,
+   "gap_to_rail": 0.43
+  },
+  {
+   "pack": 0.9,
+   "outer_radius": 29.66,
+   "gap_to_rail": 0.69
+  }
+ ],
+ "spring": {
+  "M_open": 92.85,
+  "M_closed": 54.17,
+  "rate": 1.3,
+  "F_open": 3.7,
+  "F_closed": 1.81,
+  "net_open": 1.99,
+  "net_closed": 0.33,
+  "turns_available": 37.7,
+  "turns_used": 29.9,
+  "turns_share_with_5_preturns": 0.92,
+  "mass_g": 121,
+  "stress_open": 1292,
+  "stress_closed": 754,
+  "amplitude": 269,
+  "mean": 1023,
+  "goodman_infinite_life": 1.07,
+  "cycles_estimate": 3300000.0
+ },
+ "blade_fatigue": {
+  "range": 616,
+  "equivalent_amplitude": 376,
+  "endurance_estimate": 612,
+  "factor": 1.63
+ },
+ "snap_back": {
+  "net_work_J": 5.8,
+  "speed_upper_bound_m_s": 9.2
+ },
+ "closed_pull_sensitivity": [
+  [
+   "Strip thickness ±0.005 mm",
+   0.17,
+   0.51
+  ],
+  [
+   "Spring set, 63% to 73% of strength",
+   0.13,
+   0.53
+  ],
+  [
+   "Reel friction loss 20% to 6%",
+   0.19,
+   0.44
+  ],
+  [
+   "Curve radius 14 to 16 mm",
+   0.2,
+   0.44
+  ]
+ ],
+ "lock": {
+  "friction_to_self_lock": 0.43,
+  "pull_to_hold_N": 3.7,
+  "click_force_needed_at_mu_0p3_N": 1.58
+ },
+ "hand_checks": {
+  "blade_stress_at_100N": 40,
+  "rivet_shear_at_100N": 6.8,
+  "stretch_5m_at_50N_mm": 0.49,
+  "strap_bar_stress_at_50N": 17.9,
+  "screw_pullout_estimate_N": 613,
+  "steel_growth_5m_per_K_mm": 0.0575
+ },
+ "accuracy": [
+  {
+   "L": 1,
+   "limit_from_hook": 0.7,
+   "limit_marks": 0.5,
+   "worst_case": 0.38,
+   "rss_99": 0.17,
+   "share_outside": 0.0
+  },
+  {
+   "L": 2,
+   "limit_from_hook": 0.9,
+   "limit_marks": 0.7,
+   "worst_case": 0.51,
+   "rss_99": 0.21,
+   "share_outside": 0.0
+  },
+  {
+   "L": 3,
+   "limit_from_hook": 1.1,
+   "limit_marks": 0.9,
+   "worst_case": 0.63,
+   "rss_99": 0.27,
+   "share_outside": 0.0
+  },
+  {
+   "L": 4,
+   "limit_from_hook": 1.3,
+   "limit_marks": 1.1,
+   "worst_case": 0.76,
+   "rss_99": 0.33,
+   "share_outside": 0.0
+  },
+  {
+   "L": 5,
+   "limit_from_hook": 1.5,
+   "limit_marks": 1.3,
+   "worst_case": 0.88,
+   "rss_99": 0.4,
+   "share_outside": 0.0
+  }
+ ],
+ "stack_5m": [
+  [
+   "Printing scale pitch, 0.06 mm/m",
+   0.3
+  ],
+  [
+   "Strip temperature at print, ±3 °C",
+   0.172
+  ],
+  [
+   "Print pull off by ±5 N",
+   0.049
+  ],
+  [
+   "Curl and coil set",
+   0.1
+  ],
+  [
+   "Hook hole to scale zero",
+   0.12
+  ],
+  [
+   "Hook lug square and flat",
+   0.08
+  ],
+  [
+   "Slide vs hook thickness",
+   0.06
+  ]
+ ]
+}

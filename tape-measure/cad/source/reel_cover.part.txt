@@ -1,0 +1,13 @@
+partdown 2
+part "Reel cover" {
+  use s = part("sizes.part")
+  use reel = part("reel.part")
+  material "POM copolymer" (density: 0.00141 g/mm3, modulus: 2700 MPa, yield: 62 MPa)
+  color "#c6cad0"
+  made by injection_mold
+  or made by machine, material "Delrin"
+  // Closes the reel over the spring, so the spring stays held when the case is open
+  sketch plate_plan on xz(reel.half) { ring = circle(d: s.reel_d - 2 * reel.wall + 0.75) - circle(d: s.post_d + 0.4) }
+  plate = extrude(plate_plan, reel.web, down: true)
+  frame axis_o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

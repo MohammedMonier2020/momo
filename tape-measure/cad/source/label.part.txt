@@ -1,0 +1,11 @@
+partdown 2
+part "Label" {
+  use s = part("sizes.part")
+  material "PC film, 0.3 mm" (density: 0.0012 g/mm3)
+  color "#26282c"
+  made by coat then cut as "Printed label"
+  let face_y = s.half_in + s.wall + s.side_t
+  sketch disc_plan on xz(face_y - 0.4) { disc = circle(d: 40, center: [0, s.r]) }
+  disc = extrude(disc_plan, 0.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

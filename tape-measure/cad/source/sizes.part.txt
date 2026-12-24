@@ -1,0 +1,20 @@
+partdown 2
+part "Shared sizes" {
+  param height: length = 73 in 70..80 "Case height"
+  param front_x: length = 38.5 in 37..42 "Case centre to front face"
+  param grip_t: length = 1.5 in 1..2.5 "Rubber thickness on the rim"
+  param side_t: length = 1.2 in 0.8..2 "Rubber thickness on the sides"
+  param wall: length = 2 in 1.6..2.6 "Case wall"
+  param half_in: length = 13.5 in 13..15 "Half width inside the case"
+  param lean: angle = 1 in 0.5..2 "Mould draft"
+  param blade_w: length = 25 in 19..25 "Blade width, flat"
+  param blade_t: length = 0.14 in 0.12..0.2 "Blade thickness with coatings"
+  param curve_r: length = 15 in 13..18 "Blade curve radius"
+  param mouth_z: length = 7.5 in 7..9 "Blade height at the mouth"
+  param reel_d: length = 50 in 46..52 "Reel diameter"
+  param coil_r: length = 29.92 in 27..30 "Outside radius of the coiled blade"
+  param hook_t: length = 0.9 in 0.7..1.2 "Hook thickness, also its travel"
+  param post_d: length = 9 in 8..10 "Arbor diameter"
+  param pulled: length = 120 in 0..200 "Blade shown pulled out"
+  let r = height / 2
+}

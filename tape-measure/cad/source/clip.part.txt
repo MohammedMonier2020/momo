@@ -1,0 +1,22 @@
+partdown 2
+part "Belt clip" {
+  use s = part("sizes.part")
+  material "C75S +QT, black" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1100 MPa)
+  color "#2a2c30"
+  made by stamp then bend then heat_treat then coat
+  or made by laser then bend, material "304 stainless"
+  param gauge: length = 1 in 0.8..1.2 "Strip thickness"
+  param width: length = 20 in 16..21 "Clip width"
+  let y0 = s.half_in + s.wall + s.side_t + gauge / 2
+  // Base plate, bend and spring arm in one strip
+  sketch side_plan on yz { strip = stroke([y0, 24], line([y0, 49]), arc([y0 + 5.4, 49], center: [y0 + 2.7, 49], way: cw), line([y0 + 3.4, 24]), arc([y0 + 6, 14], radius: 14, way: ccw), width: gauge) }
+  strip = extrude(side_plan, width, both: true)
+  corners = fillet(edges(strip.side(strip.end_cap), strip.start + strip.end), 3)
+  // Screw hole
+  sketch screw_plan on xz { hole = circle(d: 3.3, center: [0, s.r]) }
+  screw_hole = cut(screw_plan)
+  // Lets a screwdriver through the arm
+  sketch access_plan on xz(-(y0 + 2)) { hole = slot(from: [0, s.r - 3], to: [0, s.r + 3], width: 7) }
+  access = cut(access_plan, depth: 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

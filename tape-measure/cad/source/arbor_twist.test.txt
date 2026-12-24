@@ -1,0 +1,50 @@
+{
+ "title": "Spring on arbor",
+ "format": "3.154",
+ "target": 2,
+ "body": "arbor",
+ "inputs": [
+  "spring.strip_t^2",
+  "spring.strip_w"
+ ],
+ "partMaterial": "PA66-GF30",
+ "madeFor": {
+  "loads": "source=d14vidw92166136261;axis=z;parts=0tii4,1,0 11w5g,1,1 1q2hs,1,0 49k5b,1,1 8et7u,1,1 8yksw,1,0 akg7d,1,0 czyni,3,1 emj0g,1,1 fwdng,1,1 gp3ep,1,1 hy13q,3,0 m1nj0,1,1 p1bpw,1,0 p1txc,1,0 sm754,1,1 uhtik,1,1 ukllf,1,0 wfnms,1,1 z1rmq,1,0;11w5g:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,0,14.1 -6.6,6.6,-6.6,6.6;49k5b:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,-11,11 -6.6,6.6,-6.6,6.6;8et7u:contact=-6.6,6.6,-6.6,-6.6 -14.3,14.1,-14.3,14.1 -6.6,6.6,6.071,6.6;czyni:contact=-6.6,6.6,-2.8,2.8 -14.3,14.1,1.7,14.1 -6.6,6.6,-2.799,2.799;emj0g:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,-14.3,1.4 -6.6,6.6,-6.6,6.6;fwdng:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,-14.3,0 -6.6,6.6,-6.6,6.6;gp3ep:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,-13.2,13.2 -6.6,6.6,-6.6,6.6;m1nj0:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,-12.517,12.518 -6.6,6.6,-6.6,6.6;sm754:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,0,14.1 -6.6,6.6,-6.6,6.6;uhtik:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,-12.7,-11.5 -6.6,6.6,-6.6,6.6;wfnms:contact=-6.6,6.6,-6.6,6.6 -14.3,14.1,-12.7,12.7 -6.6,6.6,-6.6,6.6;emj0g:material=PC/ABS;fwdng:material=SEBS TPE, 65 Shore A;wfnms:material=POM copolymer;uhtik:material=POM copolymer;m1nj0:material=C75S +QT strip;gp3ep:material=PA66;spring.strip_t^2=0.0196;spring.strip_w=22;#=1ns97uv",
+  "touches": "0=1;0:emj0g=1;0:fwdng=1;0:wfnms=1;0:uhtik=1;0:m1nj0=1;0:gp3ep=1;1=1;1:emj0g=0.55;1:11w5g=0.59;1:fwdng=0.49;1:sm754=0.59;1:wfnms=0.98;1:49k5b=0.92;1:m1nj0=0.97;1:gp3ep=1;1:czyni=0.28",
+  "strength": "formed=injection_mold;settings=1o5yncp;layers=;figures=2967508314;yield=100",
+  "answer": "source=d14vidw92166136261;axis=z;solid=1893641975;strength=1275406968;up=[0,0,1];asked=2884061418;seconds=6"
+ },
+ "partBox": [
+  [-6.6,-14.3,-6.6],
+  [6.6,14.1,6.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "creep and damp",
+   "strength": 0.4,
+   "stiffness": 0.4
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Square seat",
+   "faces": [
+    "flange flat [0,0,1] from [-2.3,-13.4,6.6] to [2.3,-13.1,6.6] 0t7z-lpm3-100-@gmsi",
+    "flange flat [0,0,-1] from [-2.3,-13.4,-6.6] to [2.3,-13.1,-6.6] 0t7z-lpm3-100-@wjne",
+    "flange flat [1,0,0] from [6.6,-13.4,-2.3] to [6.6,-13.1,2.3] 0t7z-lpm3-100-@12vx",
+    "flange flat [-1,0,0] from [-6.6,-13.4,-2.3] to [-6.6,-13.1,2.3] 0t7z-lpm3-100-@daks"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Spring torque",
+   "faces": [
+    "spring_slot flat [0,0,-1] from [3.1,-11.5,0.5] to [4.47,14.1,0.5] 0t7z-lpm3-100-@3q1k"
+   ],
+   "torque_Nmm": [0,110,0]
+  }
+ ]
+}

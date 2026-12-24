@@ -1,0 +1,42 @@
+{
+ "title": "Clip on a belt",
+ "format": "3.154",
+ "target": 1.3,
+ "body": "clip",
+ "inputs": [
+  "clip.gauge^3",
+  "clip.width"
+ ],
+ "partMaterial": "C75S +QT, black",
+ "madeFor": {
+  "loads": "source=d14vidw92166136261;axis=z;parts=0tii4,1,0 11w5g,1,1 1q2hs,1,0 49k5b,1,0 8et7u,1,1 8yksw,1,0 akg7d,1,0 cq9nc,1,0 czyni,3,1 emj0g,1,0 fwdng,1,0 gp3ep,1,0 hy13q,3,0 m1nj0,1,0 p1bpw,1,0 p1txc,1,0 sm754,1,1 uhtik,1,0 ukllf,1,0 wfnms,1,0;11w5g:contact=-10,10,-10,10 16.7,23.603,16.7,17.7 13.704,52.196,13.704,52.196;8et7u:contact=-10,10,-10,-7.52 16.7,23.603,16.7,16.7 13.704,52.196,42.571,52.196;czyni:contact=-10,10,-2.8,2.8 16.7,23.603,16.7,19.8 13.704,52.196,33.701,39.299;sm754:contact=-10,10,-10,10 16.7,23.603,16.7,16.7 13.704,52.196,13.704,52.196;11w5g:material=PC/ABS;sm754:material=SEBS TPE, 65 Shore A;clip.gauge^3=1;clip.width=20;#=1mhnwcc",
+  "touches": "0=1;0:11w5g=1;0:sm754=1;1=0",
+  "strength": "formed=stamp and bend and heat_treat;settings=1o5yncp;layers=;figures=3710842318;yield=1100",
+  "answer": "source=d14vidw92166136261;axis=z;solid=3566215113;strength=1292364387;up=[0,0,1];asked=1622724909;seconds=5",
+  "edges": "aqo9y0=x 0~0 -10~10 middle min:-10 max:10,y 22.09~22.09 20.99~23.6 near min:20.99 max:23.6,z 16.95~16.95 14.3~23.94 near min:14.3 max:23.94"
+ },
+ "partBox": [
+  [-10,16.7,13.7],
+  [10,23.6,52.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Case face",
+   "faces": [
+    "strip flat [0,-1,0] from [-10,16.7,24] to [10,16.7,49] 0t7z-m3x4-98-c5r2-@z6d6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Thick belt",
+   "faces": [
+    "strip concave [1,0,0] from [-10,20.99,14.3] to [10,23.6,23.94] 0t7z-o4ff-104-6m8c-@fifj"
+   ],
+   "spot": [0,22.09,16.95],
+   "newtons": [0,20,0]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "title": "Hook pull 60 N",
+ "format": "3.154",
+ "target": 1.5,
+ "body": "hook",
+ "inputs": [
+  "hook.ysize"
+ ],
+ "partMaterial": "HC340LA steel, black zinc",
+ "madeFor": {
+  "loads": "source=d14vidw92166136261;axis=z;parts=0tii4,1,0 11w5g,1,0 1q2hs,1,0 49k5b,1,0 8et7u,1,0 8yksw,1,1 cq9nc,1,0 czyni,3,0 emj0g,1,0 fwdng,1,0 gp3ep,1,0 hy13q,3,3 m1nj0,1,1 p1bpw,1,0 p1txc,1,0 sm754,1,0 uhtik,1,0 ukllf,1,0 wfnms,1,0 z1rmq,1,0;8yksw:contact=133.5,159.4,133.5,134.217 -10.4,10.4,-10.4,10.4 0.5,13.113,7.575,12.499;hy13q:contact=133.5,159.4,136.3,143.3,150.3,140.7,147.7,154.7 -10.4,10.4,-2.2,-2.2,-2.2,2.2,2.2,2.2 0.5,13.113,6.82,6.82,6.82,9.34,9.34,9.34;m1nj0:contact=133.5,159.4,133.5,158.5 -10.4,10.4,-10.4,10.4 0.5,13.113,6.58,13.113;m1nj0:material=C75S +QT strip;hy13q:material=1008 steel, nickel plated;hook.ysize=20.8;#=1s7ba0i",
+  "touches": "0=1;0:m1nj0=1;0:hy13q=1;1=1;1:m1nj0=1;1:hy13q=1;2=1;2:m1nj0=1;2:hy13q=1;3=0.46;3:m1nj0=0.46",
+  "strength": "formed=stamp and bend;settings=1o5yncp;layers=;figures=1536451707;yield=340",
+  "answer": "source=d14vidw92166136261;axis=z;solid=4229413674;strength=1712305858;up=[0,0,1];asked=2641800204;seconds=2"
+ },
+ "partBox": [
+  [133.5,-10.4,0.5],
+  [159.4,10.4,13.11]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Front rivet",
+   "faces": [
+    "slots concave [0,0,-1] from [151.2,-1.3,7.59] to [152.5,1.3,8.55] 0t7z-742g-109-afkb-f3s9-@d5kj"
+   ]
+  },
+  {
+   "name": "Middle rivet",
+   "faces": [
+    "slots concave [0,0,-1] from [144.2,-1.3,7.59] to [145.5,1.3,8.55] 0t7z-c87e-109-f3s9-oek6-@h65i"
+   ]
+  },
+  {
+   "name": "Rear rivet",
+   "faces": [
+    "slots concave [0,0,-1] from [137.2,-1.3,7.59] to [138.5,1.3,8.55] 0t7z-kip0-109-oek6-3q61-@gruh"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Edge of the work",
+   "faces": [
+    "lug flat [-1,0,0] from [158.5,-10.4,0.5] to [158.5,10.4,11.82] 0t7z-lpm3-68-@w3c9"
+   ],
+   "newtons": [60,0,0]
+  }
+ ]
+}

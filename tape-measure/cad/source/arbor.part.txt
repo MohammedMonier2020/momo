@@ -1,0 +1,23 @@
+partdown 2
+part "Arbor" {
+  use s = part("sizes.part")
+  material "PA66-GF30" (density: 0.00136 g/mm3, modulus: 6500 MPa, yield: 100 MPa)
+  color "#3a3d43"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  let face_y = s.half_in + s.wall + s.side_t
+  // Square flange keyed into the case, so the spring has something firm to push against
+  sketch flange_plan on xz(face_y - 2.4) { flange = rect(13.2, 13.2, corner: 4.3) }
+  flange = extrude(flange_plan, 1.2, down: true)
+  flange_edge = fillet(edges(flange.start), 0.9)
+  // The reel turns on this
+  sketch shank_plan on xz(face_y - 2.4) { shank = circle(d: s.post_d) }
+  shank = extrude(shank_plan, face_y - 2.4 + 14.1, down: true)
+  // Slot for the inner end of the spring, open at the end so the spring slides in
+  sketch slot_plan on place(origin: [0, 14.1, 0], z: [0, 1, 0], x: [1, 0, 0]) { gap = slot(from: [3.1, 0], to: [8, 0], width: 1) }
+  spring_slot = cut(slot_plan, depth: 25.6)
+  // Pilot for the clip screw, which closes the case at its middle
+  sketch pilot_plan on place(origin: [0, 14.1, 0], z: [0, 1, 0], x: [1, 0, 0]) { pilot = circle(d: 2.5) }
+  pilot = cut(pilot_plan, depth: 15)
+  frame axis_o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 2
+part "Grip, clip side" {
+  use s = part("sizes.part")
+  // One outline drives the wall, the cavity and the rubber, so they stay parallel
+  let lean_t = atan2(8 - s.r, s.front_x) + acos(s.r / sqrt(s.front_x * s.front_x + (s.r - 8) * (s.r - 8)))
+  let tan_x = s.r * cos(lean_t)
+  let tan_z = s.r + s.r * sin(lean_t)
+  let outline = formula(g, is: offset(circle(r: s.r, center: [0, s.r]) + polygon([[-s.r, 0], [s.front_x, 0], [s.front_x, 8], [tan_x, tan_z], [-s.r, s.r]], corner: [5, 2, 3, 0, 0]), -g))
+  let arcband = formula(r, a, b, t, is: stroke([r * cos(a), s.r + r * sin(a)], arc([r * cos(b), s.r + r * sin(b)], center: [0, s.r], way: ccw), width: t))
+  material "SEBS TPE, 65 Shore A" (density: 0.00108 g/mm3, modulus: 8 MPa, yield: 4 MPa)
+  color "#44474c"
+  made by injection_mold as "Overmould"
+  or made by print, material "TPU"
+  let face_y = s.half_in + s.wall + s.side_t
+  // Outside of the rubber
+  sketch skin_plan on xz(-(0)) { outline = outline(0) }
+  skin = extrude(skin_plan, face_y, down: true, draft: s.lean)
+  // Soft in the hand
+  skin_edge = fillet(edges(skin.end, skin.sides), 3)
+  // Same surface as the plastic half, which is the core of this mould
+  sketch inside_plan on xz(-(0)) { outline = outline(s.grip_t) }
+  inside = cut(inside_plan, depth: s.half_in + s.wall, draft: s.lean)
+  inside_edge = fillet(edges(inside.floor, inside.walls), 2.5)
+  // The bare plastic disc and screw pads show through
+  sketch faces_plan on xz(-(0)) { outline = circle(r: 25, center: [0, s.r]) + ((circle(d: 10.4, center: [31.6, 17]) + circle(d: 10.4, center: [-30, 12])) & outline(2)) }
+  faces = cut(faces_plan, depth: 30)
+  // Leaves a plastic frame round the lock
+  sketch window_plan on xz(-(-3)) { outline = arcband(34.5, 36 deg, 80 deg, 10) }
+  window = cut(window_plan, depth: 12.6)
+  // Clears the blade
+  sketch mouth_plan on xz(-(-3)) { outline = rect(8, 8.1, center: [39.5, 9.95]) }
+  mouth = cut(mouth_plan, depth: 16.6)
+  // Clears the strap
+  sketch strap_notch_plan on xz(-(-3)) { outline = rect(14, 10, center: [-33.2, 2.3]) }
+  strap_notch = cut(strap_notch_plan, depth: 8)
+  // Room for the corner cap
+  sketch corner_plan on xz(-(-3)) { outline = arcband(32.6, 105 deg, 168 deg, 8.4) }
+  corner = cut(corner_plan, depth: 30)
+  // Grip lines on the base
+  sketch grooves_plan on xz(-(-1)) { outline = rect(1.4, 1, center: [-20, 0]) + rect(1.4, 1, center: [-15, 0]) + rect(1.4, 1, center: [-10, 0]) + rect(1.4, 1, center: [-5, 0]) + rect(1.4, 1, center: [0, 0]) + rect(1.4, 1, center: [5, 0]) + rect(1.4, 1, center: [10, 0]) + rect(1.4, 1, center: [15, 0]) + rect(1.4, 1, center: [20, 0]) + rect(1.4, 1, center: [25, 0]) }
+  grooves = cut(grooves_plan, depth: 30)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

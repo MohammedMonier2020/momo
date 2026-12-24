@@ -1,0 +1,26 @@
+partdown 2
+part "End hook" {
+  use s = part("sizes.part")
+  let zc = s.mouth_z
+  let tip = s.front_x + s.pulled
+  let sect = formula(r, z, is: stroke([-r * sin(s.blade_w / 2 / r * 180 deg / pi), z + r - r * cos(s.blade_w / 2 / r * 180 deg / pi)], arc([r * sin(s.blade_w / 2 / r * 180 deg / pi), z + r - r * cos(s.blade_w / 2 / r * 180 deg / pi)], through: [0, z]), width: s.blade_t))
+  material "HC340LA steel, black zinc" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 340 MPa)
+  color "#2a2c30"
+  made by stamp then bend then coat
+  or made by laser then bend, material "304 stainless"
+  let ri = s.curve_r - s.blade_t / 2 - 0.02
+  let top_c = zc + s.curve_r
+  // Tongue, pressed to the same curve as the blade
+  sketch tongue_plan on yz(tip - 25) { ring = (circle(r: ri, center: [0, top_c]) - circle(r: ri - s.hook_t, center: [0, top_c])) & rect(21, 12, center: [0, zc + 2]) }
+  tongue = extrude(tongue_plan, 25 + s.hook_t)
+  // Narrow at the back, full width at the lug
+  sketch shape_plan on xy(zc - 5) { shape = polygon([[tip - 25, -4.5], [tip - 8, -4.8], [tip - 2, -10.4], [tip + 2, -10.4], [tip + 2, 10.4], [tip - 2, 10.4], [tip - 8, 4.8], [tip - 25, 4.5]], corner: [4.4, 6, 2, 0, 0, 2, 6, 4.4]) }
+  shape = cut(shape_plan, outside: true)
+  // Lug that catches the edge of the work, with a nail slot and a scribe notch
+  sketch lug_plan on yz(tip) { lug = (rect(20.8, 12.6, center: [0, 6.8], corner: [2, 2, 0, 0]) - circle(r: ri - s.hook_t, center: [0, top_c])) - slot(from: [-3, 3.6], to: [3, 3.6], width: 1.6) - circle(d: 2.4, center: [6.5, 0.5]) }
+  lug = extrude(lug_plan, s.hook_t)
+  // Slots as long as the hook is thick, so that inside and outside readings agree
+  sketch slot_plan on xy(zc - 5) { slots = slot(from: [tip - 6, 0], to: [tip - 6 + s.hook_t, 0], width: 2.6) + slot(from: [tip - 13, 0], to: [tip - 13 + s.hook_t, 0], width: 2.6) + slot(from: [tip - 20, 0], to: [tip - 20 + s.hook_t, 0], width: 2.6) }
+  slots = cut(slot_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

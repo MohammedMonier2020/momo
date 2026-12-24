@@ -1,0 +1,30 @@
+partdown 2
+part "Reel" {
+  use s = part("sizes.part")
+  material "POM copolymer" (density: 0.00141 g/mm3, modulus: 2700 MPa, yield: 62 MPa)
+  color "#d9dce0"
+  made by injection_mold
+  or made by machine, material "Delrin"
+  param wall: length = 1.5 in 1.2..2 "Drum wall"
+  param web: length = 1.2 in 1..2 "Side web"
+  param half: length = 12.7 in 12..13 "Half width"
+  // The blade winds on this drum
+  sketch drum_plan on xz(half) { ring = circle(d: s.reel_d) }
+  drum = extrude(drum_plan, 2 * half, down: true, draft: 0.25 deg)
+  // Holds the spring
+  sketch pocket_plan on xz(half) { ring = circle(d: s.reel_d - 2 * wall) }
+  pocket = cut(pocket_plan, depth: 2 * half - web, draft: 0.25 deg)
+  // Seat that the cover presses into
+  sketch seat_plan on xz(half) { ring = circle(d: s.reel_d - 2 * wall + 0.8) }
+  seat = cut(seat_plan, depth: web)
+  // Turns on the arbor
+  sketch bore_plan on xz { bore = circle(d: s.post_d + 0.3) }
+  bore = cut(bore_plan)
+  // Slot for the outer end of the spring, open on the cover side so it moulds without a slide
+  sketch spring_plan on yz { tail = rect(18.9, 1.6, center: [-3.25, 0]) }
+  spring_slot = cut(spring_plan, depth: 30)
+  // Slot for the blade tail
+  sketch tail_plan on place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0]) { tail = rect(18.9, 1.6, center: [-3.25, 0]) }
+  tail_slot = cut(tail_plan, depth: 30)
+  frame axis_o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

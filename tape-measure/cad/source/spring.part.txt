@@ -1,0 +1,21 @@
+partdown 2
+part "Return spring" {
+  use s = part("sizes.part")
+  material "C100S +QT spring strip" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
+  color "#5c6f86"
+  mass 121 g
+  made by form as "Coiled strip"
+  param strip_t: length = 0.14 in 0.1..0.2 "Strip thickness"
+  param strip_w: length = 22 in 18..22.4 "Strip width"
+  // rough: the wound strip is one solid ring, sized for 5.0 m at 92% packing, relaxed against the drum
+  sketch pack_plan on xz { ring = circle(r: 23.2) - circle(r: 17.2) }
+  pack = extrude(pack_plan, strip_w, both: true)
+  // Inner turn that runs in to the arbor slot
+  sketch lead_plan on xz { lead = stroke([2.8, 0], line([5.6, 0]), spline([[7.5, 5], [2, 10.5], [-8, 9], [-13, 0], [-9, -11], [3, -16], [14, -11.6]]), width: strip_t) }
+  lead = extrude(lead_plan, strip_w, both: true)
+  // Tab that locks into the reel
+  sketch tab_plan on xz { tab = rect(1.4, 0.6, center: [-23.7, 0]) }
+  tab = extrude(tab_plan, 12, both: true)
+  frame axis_o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

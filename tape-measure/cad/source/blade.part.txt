@@ -1,0 +1,27 @@
+partdown 2
+part "Blade" {
+  use s = part("sizes.part")
+  let zc = s.mouth_z
+  let tip = s.front_x + s.pulled
+  let sect = formula(r, z, is: stroke([-r * sin(s.blade_w / 2 / r * 180 deg / pi), z + r - r * cos(s.blade_w / 2 / r * 180 deg / pi)], arc([r * sin(s.blade_w / 2 / r * 180 deg / pi), z + r - r * cos(s.blade_w / 2 / r * 180 deg / pi)], through: [0, z]), width: s.blade_t))
+  material "C75S +QT strip" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1500 MPa)
+  color "#f4d23c"
+  mass 107 g
+  made by form then coat as "Rolled strip"
+  // rough: the 29.9 wound turns are one solid ring, at 85% packing
+  sketch coil_plan on xz { ring = circle(r: s.coil_r, center: [0, s.r]) - circle(r: s.reel_d / 2 + 0.02, center: [0, s.r]) }
+  coil = extrude(coil_plan, s.blade_w, both: true)
+  // The blade opens from flat to curved on its way to the mouth
+  sketch flat_end on yz(0.5) { strip = sect(300, s.r - s.coil_r + 0.09) }
+  sketch opening_1 on yz(12) { strip = sect(60, zc - 0.45) }
+  sketch opening_2 on yz(23) { strip = sect(24, zc - 0.1) }
+  sketch curved on yz(34) { strip = sect(s.curve_r, zc) }
+  lead = loft([flat_end, opening_1, opening_2, curved])
+  // Curved blade outside the case
+  sketch run_plan on yz(33.9) { strip = sect(s.curve_r, zc) }
+  run = extrude(run_plan, tip - 33.9)
+  // Holes for the hook rivets
+  sketch rivet_plan on xy(zc - 3) { holes = circle(d: 2.55, center: [tip - 6, 0]) + circle(d: 2.55, center: [tip - 13, 0]) + circle(d: 2.55, center: [tip - 20, 0]) }
+  rivet_holes = cut(rivet_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

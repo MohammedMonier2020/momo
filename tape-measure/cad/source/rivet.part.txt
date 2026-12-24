@@ -1,0 +1,17 @@
+partdown 2
+part "Hook rivet" {
+  use s = part("sizes.part")
+  material "1008 steel, nickel plated" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 200 MPa)
+  color "#c9ccd1"
+  bought
+  designation "Semi-tubular rivet 2.5 mm, custom length"
+  let grip = s.blade_t + s.hook_t + 0.28
+  sketch shank_plan on xy { shank = circle(d: 2.5) }
+  shank = extrude(shank_plan, grip)
+  sketch low_plan on xy { head = circle(d: 4.4) }
+  low_head = extrude(low_plan, 0.6, down: true)
+  sketch top_plan on xy(grip) { head = circle(d: 4.2) }
+  top_head = extrude(top_plan, 0.6)
+  soft = fillet(edges(low_head.end) + edges(top_head.end), 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Printed scale, red" {
+  use s = part("sizes.part")
+  let zc = s.mouth_z
+  let tip = s.front_x + s.pulled
+  let sect = formula(r, z, is: stroke([-r * sin(s.blade_w / 2 / r * 180 deg / pi), z + r - r * cos(s.blade_w / 2 / r * 180 deg / pi)], arc([r * sin(s.blade_w / 2 / r * 180 deg / pi), z + r - r * cos(s.blade_w / 2 / r * 180 deg / pi)], through: [0, z]), width: s.blade_t))
+  material "Ink, red" (density: 0.0012 g/mm3)
+  color "#c8281e"
+  mass 0.01 g
+  made by coat as "Offset print"
+  let x0 = tip + s.hook_t
+  // Every tenth centimetre is red
+  sketch film_plan on yz(s.front_x + 1) { film = offset(sect(s.curve_r - 0.09, zc + 0.09), -0.055) }
+  film = extrude(film_plan, s.pulled - 1.5)
+  sketch marks_plan on xy(zc - 5) {
+    n10 = text("10", height: 5, font: bold, at: [x0 - 100 + 0.9, -2.5], align: left)
+  }
+  marks = cut(marks_plan, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}
